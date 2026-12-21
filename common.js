@@ -81,7 +81,7 @@
             const d=o.rival-o.time;
             vs=`<p class="vs ${d>=0?'up':'down'}">${d===0?T.tie:fill(d>0?T.beat:T.lost,{d:fmt(Math.abs(d))})}</p>`;
         }
-        const up=location.pathname.includes('/tr/')?'../':'';
+        
         modal.innerHTML=`<div class="card" role="dialog" aria-modal="true" aria-labelledby="rt">
             <button class="close" type="button" aria-label="${T.close}">×</button>
             <div class="buddy ${o.art?'live':'trophy'}" data-mood="dance">${o.art||o.emoji}</div>
@@ -97,7 +97,7 @@
             </div>
             <button type="button" class="other" data-act="other">${o.other[0]} ${ICON.arrow}</button>
             <a class="cta" href="${play(o.game)}" target="_blank" rel="noopener">
-                <img src="${up}icon.png" alt="" width="54" height="54">
+                <img src="/icon.png" alt="" width="54" height="54">
                 <span><b>${o.cta[0]}</b><small>${o.cta[1]}</small><em>${ICON.play}${T.cta_b}</em></span>
             </a>
             <p class="next">${T.next} <b class="countdown"></b></p>
@@ -143,5 +143,6 @@
         const c=(params.get('c')||'')[0];
         return location.hash==='#cat'||c==='p'?'cat':location.hash==='#sudoku'||c==='s'?'sudoku':store.get('dailyTab')||'sudoku';
     };
+    addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='cat'||h==='sudoku')show(h);});
     window.Daily={lang,T,fill,ICON,today,store,fmt,challenge,streak,result,show,first,onTab:f=>listeners.push(f)};
 })();
