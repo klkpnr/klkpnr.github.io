@@ -1,0 +1,47 @@
+/* "Sudoku nasıl oynanır?" page, on top of style.css */
+.learn{max-width:560px}
+.learn h2{font-size:clamp(20px,5.6vw,26px);font-weight:850;letter-spacing:-.02em;color:var(--navy);margin:28px 2px 8px;scroll-margin-top:12px}
+.learn .lead{font-size:15.5px;line-height:1.45;color:#475569;margin:0 2px 12px}
+.panel{background:var(--paper);border-radius:16px;box-shadow:var(--shadow);padding:15px 16px}
+.panel p{font-size:15.5px;line-height:1.5;color:#334155}
+.panel h3{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:850;color:var(--navy);margin-bottom:4px}
+.panel h3 i{display:grid;place-items:center;width:24px;height:24px;flex:none;border-radius:50%;background:var(--blue);color:#fff;font-style:normal;font-size:14px}
+.learn .intro{border-left:5px solid var(--blue2)}
+.learn .btn{text-decoration:none;margin-top:12px;padding:13px}
+.learn .intro+footer{margin-top:20px}
+.learn h2+.panel+.intro,.faq+.intro{margin-top:24px}
+.pic{display:block;width:100%;max-width:230px;height:auto;margin:0 auto 11px;font-family:inherit}
+.trio,.techs{display:grid;gap:12px}
+.trio .panel{display:grid;grid-template-columns:120px 1fr;grid-template-rows:auto 1fr;column-gap:14px;align-items:end}
+.trio .pic{grid-row:1/3;margin:0;align-self:center}
+.trio p{align-self:start}
+.play .bar{margin:10px 2px 8px}
+.play .tools.two{grid-template-columns:2fr 1fr}
+.play [data-do=hint]{background:linear-gradient(90deg,var(--blue2),var(--blue));color:#fff}
+.play [data-do=hint] svg{color:#fff}
+.coach{margin-top:12px;background:#fff8e8;border:1px solid #f6d697;border-left:5px solid var(--gold);border-radius:14px;padding:10px 13px;min-height:88px}
+.coach>b{font-size:12.5px;color:#7a4a00}
+.coach p{font-size:15px;line-height:1.4;font-weight:550}
+.coach.ok{background:#eafaf3;border-color:#a7e3c9;border-left-color:var(--green)}.coach.ok>b{color:#0b6b4a}
+.coach.warn{background:#fff0f0;border-color:#f5c2c4;border-left-color:var(--red)}.coach.warn>b{color:#a32328}
+.sc.zone{background:#e3eeff}.sc.zone.spot,.sc.spot{background:#bff0d9;box-shadow:inset 0 0 0 3px var(--green)}
+.sc.sel{background:#b9d5ff}
+.done{margin-top:14px;text-align:center;border:2px solid var(--green)}
+.done>b{font-size:21px;color:var(--navy)}
+.learn .cta{margin-top:16px}
+.errs{padding-left:20px;font-size:15.5px;line-height:1.5;color:#334155}.errs li+li{margin-top:8px}.errs b{color:var(--navy)}
+.faq details+details{border-top:1px solid var(--rule)}
+.faq summary{cursor:pointer;padding:12px 0;font-size:16px;font-weight:800;color:var(--navy)}
+.faq details p{padding:0 0 13px}
+@media (min-width:760px){
+    .learn{max-width:940px}
+    .trio{grid-template-columns:repeat(3,1fr)}
+    .trio .panel{display:block}.trio .pic{margin:0 auto 12px}
+    .tech{display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:center}.tech .pic{margin:0}
+    .play{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+    .play .sboard{max-width:min(560px,calc(100vh - 90px))}
+    .coach{margin-top:0;min-height:132px}
+    .play .pad{grid-template-columns:repeat(3,1fr);gap:8px}
+    .play .pad button{aspect-ratio:auto;height:58px;max-height:none}
+    .learn .btn{display:inline-flex;padding:13px 26px}
+}
