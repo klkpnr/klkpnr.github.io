@@ -32,10 +32,10 @@
 
     $('.tag').textContent='#'+num+' · '+T.level[p.level];
     $('.rules-text').innerHTML='<p>'+T.rule+'</p><p class="how">'+T.how+'</p>';
-    if(rival!=null){const f=$('.friend');f.hidden=false;f.innerHTML=fill(C.T.friend,{g:T.game,t:fmt(rival)});}
+    C.banner($('.friend'),'s',num,T.game,rival);
     $('[data-do=undo]').innerHTML=ICON.undo+'<span>'+C.T.undo+'</span>';
     $('[data-do=erase]').innerHTML=ICON.erase+'<span>'+T.erase+'</span>';
-    $('[data-do=notes]').innerHTML=ICON.pencil+'<span>'+T.notes+'</span><small class="sw"></small>';
+    $('[data-do=notes]').innerHTML=ICON.pencil+'<span>'+T.notes+'</span><i class="sw"></i>';
     $('[data-do=hint]').innerHTML=ICON.hint+'<span>'+C.T.hint+'</span><small>'+C.T.penalty+'</small>';
     $('.again').textContent=C.T.again;
 
@@ -76,7 +76,7 @@
         $('[data-do=undo]').disabled=!history.length||done;
         for(const a of ['erase','notes','hint'])$('[data-do='+a+']').disabled=done;
         $('[data-do=notes]').classList.toggle('on',noteMode);
-        $('.sw').textContent=noteMode?'ON':'OFF';
+        $('[data-do=notes]').setAttribute('aria-pressed',noteMode);
         $('.timer').textContent=fmt(total());
         if(!done&&vals.every((v,i)=>v===p.solution[i]))win();
     }

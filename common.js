@@ -8,12 +8,14 @@
     const T={
         en:{time:'Time',hints:'Hints',streak:'Streak',share:'Share result',challenge:'Challenge a friend',copied:'Copied',
             next:'Next puzzle in',cta_b:'Free on Google Play',
+            old:'This challenge was from another day, so the puzzle has changed. Solve today\'s and send your own time back!',
             friend:'A friend solved today\'s {g} in <b>{t}</b>. Can you beat it?',
             beat:'You beat your friend by {d}!',lost:'Your friend was {d} faster.',tie:'Exactly your friend\'s time!',
             noHints:'no hints',hintN:'{n} hints',hint1:'1 hint',again:'See result',penalty:'+30 s',close:'Close',
             undo:'Undo',hint:'Hint'},
         tr:{time:'Süre',hints:'İpucu',streak:'Seri',share:'Sonucu paylaş',challenge:'Arkadaşına meydan oku',copied:'Kopyalandı',
             next:'Yeni bulmacaya',cta_b:'Google Play\'de ücretsiz',
+            old:'Bu meydan okuma başka bir güne aitti, bulmaca değişti. Bugünküyü çöz, bu kez sen meydan oku!',
             friend:'Bir arkadaşın bugünkü {g} <b>{t}</b> sürede çözdü. Geçebilir misin?',
             beat:'Arkadaşını {d} farkla geçtin!',lost:'Arkadaşın {d} daha hızlıydı.',tie:'Arkadaşınla tam aynı süre!',
             noHints:'ipucusuz',hintN:'{n} ipucu',hint1:'1 ipucu',again:'Sonucu gör',penalty:'+30 sn',close:'Kapat',
@@ -51,6 +53,12 @@
     function challenge(game,num){
         const m=/^([sp])(\d+)\.(\d+)$/.exec(params.get('c')||'');
         return m&&m[1]===game&&+m[2]===num?+m[3]:null;
+    }
+    // Banner over the board: today's challenge, or a note when the link is from another day.
+    function banner(el,game,num,name,rival){
+        const m=/^([sp])\d+\.\d+$/.exec(params.get('c')||'');
+        if(rival==null&&!(m&&m[1]===game))return;
+        el.hidden=false;el.innerHTML=rival!=null?fill(T.friend,{g:name,t:fmt(rival)}):T.old;
     }
     function streak(key,num){
         const s=store.get(key)||{last:0,count:0};
@@ -144,5 +152,5 @@
         return location.hash==='#cat'||c==='p'?'cat':location.hash==='#sudoku'||c==='s'?'sudoku':store.get('dailyTab')||'sudoku';
     };
     addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='cat'||h==='sudoku')show(h);});
-    window.Daily={lang,T,fill,ICON,today,store,fmt,challenge,streak,result,show,first,onTab:f=>listeners.push(f)};
+    window.Daily={lang,T,fill,ICON,today,store,fmt,challenge,banner,streak,result,show,first,onTab:f=>listeners.push(f)};
 })();

@@ -167,8 +167,13 @@ footer a{color:var(--muted)}
 .pad button.full{opacity:.3}
 .pad button:disabled{opacity:.4;cursor:default}
 .tool.on{background:#dceaff}
-.tool .sw{font-size:9px;letter-spacing:.04em}
-.tool.on .sw{color:var(--blue)}
+.tool .sw{position:absolute;right:7px;top:8px;width:20px;height:12px;border-radius:9px;background:#c3cedd;transition:background .15s}
+.tool .sw::after{content:'';position:absolute;left:2px;top:2px;width:8px;height:8px;border-radius:50%;background:#fff;transition:transform .15s}
+.tool.on .sw::after{transform:translateX(8px)}
+#sudoku [data-do=hint] svg{transform:translateX(-9px)}
+@media (max-width:480px){#sudoku .tool small{right:5px;font-size:9.5px}#sudoku .sw{right:5px}}
+@media (max-width:350px){#sudoku .tool small{right:3px;font-size:9px}#sudoku [data-do=hint] svg{transform:translateX(-13px)}#sudoku [data-do=notes] svg{transform:translateX(-8px)}}
+.tool.on .sw{background:var(--blue)}
 
 /* Result extras */
 .buddy.trophy{display:grid;place-items:center;font-size:72px;line-height:1;animation:paDance .55s ease-in-out 3}

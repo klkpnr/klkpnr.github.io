@@ -40,7 +40,7 @@
     if(b.rock.length)rules.push(fill(T.rock,{i:'<i class="ic">'+ICON.ice+'</i>'}));
     if(b.need)rules.push(fill(T.reeds,{n:b.need,i:'<i class="ic">'+ICON.leaf+'</i>'}));
     $('.rules-text').innerHTML=rules.map(r=>'<p>'+r+'</p>').join('')+'<p class="how">'+T.how+'</p>';
-    if(rival!=null){const f=$('.friend');f.hidden=false;f.innerHTML=fill(C.T.friend,{g:T.game,t:fmt(rival)});}
+    C.banner($('.friend'),'p',num,T.game,rival);
     $('[data-do=undo]').innerHTML=ICON.undo+'<span>'+C.T.undo+'</span>';
     $('[data-do=clear]').innerHTML=ICON.clear+'<span>'+T.clear+'</span>';
     $('[data-do=hint]').innerHTML=ICON.hint+'<span>'+C.T.hint+'</span><small>'+C.T.penalty+'</small>';
